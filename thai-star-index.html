@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>测测你的性格最像哪位泰国男明星</title>
+<style>
+:root{--c1:#FF7A59;--c2:#FFC857;--c3:#2EC4B6;--ink:#12394F}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:linear-gradient(160deg,#FFE9C7,#FFD2BF 45%,#BFEDE6) fixed;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom))}
+.screen{display:none}
+.screen.active{display:block;animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card{background:rgba(255,255,255,.85);border-radius:26px;padding:28px 22px;box-shadow:0 12px 40px rgba(18,57,79,.12)}
+.sun{font-size:64px;text-align:center;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(6deg)}}
+h1{font-size:30px;line-height:1.3;text-align:center;margin:10px 0 8px;background:linear-gradient(90deg,var(--c1),#E8426B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;opacity:.75;line-height:1.7;font-size:15px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+.tags span,.chip{background:#fff;border-radius:99px;padding:6px 13px;font-size:13px;font-weight:600}
+.btn{display:block;width:100%;border:0;border-radius:99px;padding:16px;font-size:18px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--c1),#F0A04B);box-shadow:0 8px 20px rgba(255,122,89,.4);cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:none;margin-top:12px;font-size:15px}
+.note{font-size:12px;opacity:.6;text-align:center;line-height:1.7;margin-top:18px}
+.top{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:8px}
+.pb{height:9px;background:rgba(255,255,255,.7);border-radius:9px;overflow:hidden;margin-bottom:18px}
+#bar{height:100%;width:0;background:linear-gradient(90deg,var(--c2),var(--c1));transition:width .4s ease;border-radius:9px}
+#qbox.in{animation:in .4s ease}
+#qt{font-size:21px;line-height:1.5;font-weight:700;margin-bottom:6px}
+.opt{display:block;width:100%;text-align:left;padding:15px 16px;margin-top:11px;border-radius:16px;border:2px solid transparent;background:#fff;font-size:16px;line-height:1.5;color:var(--ink);cursor:pointer;transition:.2s;font-family:inherit}
+.opt:hover{transform:translateY(-2px);border-color:var(--c2)}
+.opt.sel{border-color:var(--c1);background:#FFF0E8}
+.back{background:none;border:0;color:var(--ink);opacity:.65;font-size:14px;margin-top:16px;cursor:pointer;font-family:inherit}
+.rc{border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 14px 44px rgba(18,57,79,.18)}
+.rtop{padding:26px 20px 22px;text-align:center;color:#fff;background:linear-gradient(160deg,var(--a),var(--b))}
+.badge{font-size:12px;letter-spacing:1px;background:rgba(255,255,255,.25);border-radius:99px;padding:5px 12px;display:inline-block}
+.emo{font-size:70px;margin:12px 0 2px;animation:float 3s ease-in-out infinite}
+.rname{font-size:30px;font-weight:800}
+.rsub{font-size:13px;opacity:.9;margin-top:2px}
+.slogan{font-size:18px;font-weight:700;line-height:1.6;margin:16px 4px 12px}
+.match{display:inline-block;background:#fff;color:var(--ink);border-radius:99px;padding:6px 16px;font-weight:800;font-size:14px}
+.rbody{padding:20px 20px 24px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{background:#FFF3E6}
+.sec{margin-top:16px}
+.sec b{display:block;font-size:14px;color:var(--c1);margin-bottom:4px}
+.sec p{font-size:15px;line-height:1.75}
+.egg{background:linear-gradient(135deg,#FFF3E6,#E6F8F5);border-radius:16px;padding:12px 14px;margin-top:16px;font-size:15px;line-height:1.7}
+.foot{text-align:center;font-size:12px;opacity:.55;margin-top:16px}
+@media(min-width:700px){.wrap{padding-top:50px}h1{font-size:36px}}
+
+.deco i{position:fixed;bottom:-50px;left:var(--x);font-size:28px;opacity:.65;pointer-events:none;animation:rise 10s linear infinite var(--d)}
+@keyframes rise{to{transform:translateY(-115vh) rotate(40deg)}}
+.cover{background:linear-gradient(180deg,#fff,#FFF4E2);border:3px solid #fff;position:relative;text-align:center;overflow:hidden}
+.cover::before,.cover::after{content:"";position:absolute;border-radius:50%;z-index:0}
+.cover::before{width:150px;height:150px;background:#FFE08A;opacity:.5;top:-50px;right:-40px}
+.cover::after{width:120px;height:120px;background:#9BE7DC;opacity:.5;bottom:-40px;left:-30px}
+.cover>*{position:relative;z-index:1}
+.ticket{display:inline-block;max-width:100%;line-height:1.5;background:var(--ink);color:#FFE08A;font-size:12px;font-weight:700;letter-spacing:1px;padding:6px 14px;border-radius:8px;transform:rotate(-3deg)}
+.mascot{display:flex;align-items:flex-end;justify-content:center;gap:6px;margin-top:14px}
+.ele{font-size:78px;animation:bounce 1.6s ease-in-out infinite}
+@keyframes bounce{50%{transform:translateY(-12px) rotate(-4deg)}}
+.bubble{background:#fff;border:2px solid var(--ink);border-radius:18px 18px 18px 4px;padding:9px 13px;font-size:13px;font-weight:700;line-height:1.5;text-align:left;margin-bottom:46px;animation:bounce 2.2s ease-in-out infinite}
+.wow{display:inline-block;background:linear-gradient(90deg,#FF7A59,#E8426B,#FFB84D);-webkit-background-clip:text;background-clip:text;color:transparent;animation:wob 2.4s ease-in-out infinite}
+@keyframes wob{50%{transform:scale(1.08) rotate(-2deg)}}
+.stick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px}
+.stick span{padding:6px 12px;border-radius:99px;font-size:13px;font-weight:700;border:2px dashed var(--ink);background:#FFF}
+.stick span:nth-child(1){transform:rotate(-4deg);background:#FFE8B0}.stick span:nth-child(2){transform:rotate(3deg);background:#FFD3DC}
+.stick span:nth-child(3){transform:rotate(-2deg);background:#CFF3EC}.stick span:nth-child(4){transform:rotate(4deg);background:#FFE2C7}.stick span:nth-child(5){transform:rotate(-3deg);background:#E6DDFF}
+.stats{display:flex;justify-content:center;gap:10px;margin:16px 0 20px}
+.stats div{background:#fff;border-radius:16px;padding:8px 14px;font-size:12px;box-shadow:0 4px 12px rgba(18,57,79,.08)}
+.stats b{display:block;font-size:22px;color:var(--c1)}
+.pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.04);box-shadow:0 10px 28px rgba(255,122,89,.6)}}
+.lcard{text-align:center;padding:50px 22px}
+.lemo{font-size:80px;animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#lmsg{font-size:18px;font-weight:700;margin:14px 0 20px;min-height:28px}
+#lbar{height:100%;width:0;background:linear-gradient(90deg,var(--c2),var(--c1));transition:width .6s;border-radius:9px}
+.cf{position:fixed;top:-30px;font-size:24px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(360deg)}}
+.rbody>*{opacity:0;animation:in .5s ease forwards}
+.emo{cursor:pointer}
+.hint{font-size:12px;opacity:.9;margin-top:8px}
+.st{display:flex;align-items:center;gap:8px;font-size:13px;margin:8px 0;font-weight:600}
+.st span{width:96px;white-space:nowrap}.st i{flex:1;height:11px;background:#FFF0E0;border-radius:11px;overflow:hidden;display:block}
+.st u{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));border-radius:11px;animation:grow 1.2s ease .9s backwards}
+@keyframes grow{from{width:0!important}}
+.cp{display:flex;gap:12px;align-items:center;background:#FFF0F3;border-radius:16px;padding:12px 14px;margin-top:16px}
+.cp em{font-size:38px;font-style:normal}.cp p{font-size:14px;line-height:1.6}
+.scene{border-left:4px solid var(--c1);padding:6px 12px;margin-top:16px;font-size:15px;line-height:1.7;background:#FFF9F0;border-radius:0 12px 12px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section class="screen active" id="home">
+  <div class="deco"><i style="--x:6%;--d:0s">🥭</i><i style="--x:22%;--d:1.5s">🌴</i><i style="--x:40%;--d:.6s">✨</i><i style="--x:58%;--d:2.2s">🧋</i><i style="--x:76%;--d:.3s">🐘</i><i style="--x:92%;--d:1s">💖</i></div>
+  <div class="card cover">
+    <div class="ticket">本测试纯属娱乐，不是专业测试，也不是专业心理诊断</div>
+    <div class="mascot"><div class="bubble">Sawadee ka～<br>来看看你是谁的同款？</div><div class="ele">🐘</div></div>
+    <h1>测测你的性格<br>最像哪位<span class="wow">泰国男明星</span></h1>
+    <p class="sub">追过泰剧、磕过 CP、深夜刷过饭拍的你<br>快来解锁专属于你的「泰国男星同款人设」✨</p>
+    <div class="stick"><span>🎬 追剧</span><span>💞 磕CP</span><span>🧋 泰奶</span><span>🥭 芒果糯米饭</span><span>🎤 见面会</span></div>
+    <button class="btn pulse" onclick="start()">开始测试 ✨</button>
+    <p class="note">艺人形象联想仅为趣味演绎，与艺人本人及公司无关。</p>
+  </div>
+</section>
+
+<section class="screen" id="quiz">
+  <div class="top"><span id="qn"></span><span id="qp"></span></div>
+  <div class="pb"><div id="bar"></div></div>
+  <div class="card" id="qbox">
+    <div id="qt"></div>
+    <div id="opts"></div>
+    <button class="back" id="backBtn" onclick="back()">← 上一题</button>
+  </div>
+</section>
+
+<section class="screen" id="loading"><div class="card lcard"><div class="lemo">🔮</div><div id="lmsg"></div><div class="pb"><div id="lbar"></div></div><p class="note">马上揭晓，别眨眼～</p></div></section>
+
+<section class="screen" id="result">
+  <div id="rbox"></div>
+  <p class="note">📸 截图保存上方卡片，即可分享到小红书 / 朋友圈</p>
+  <button class="btn" id="cpBtn" style="margin-top:14px" onclick="copyShare()">📋 复制分享文案</button>
+  <button class="btn ghost" onclick="start()">🔄 重新测试</button>
+  <button class="btn ghost" onclick="goHome()">回到首页</button>
+</section>
+
+</div>
+
+<script>
+// 5 种基础气质：取得分最高的两项，组合成 20 种结果（主气质×副气质）对应 20 位男星
+const AX={w:"温柔暖心",e:"元气社牛",b:"脑洞创意",c:"酷感理性",f:"自由冒险"};
+const AK=Object.keys(AX),AE={w:"🥰",e:"⚡",b:"🧠",c:"😎",f:"🏝️"};
+const DP={w:"你细腻体贴，总能第一时间感受到别人的情绪，是朋友圈里的“人形暖宝宝”。",e:"你自带气氛，笑点低、行动快，走到哪里都是社交焦点。",b:"你脑洞大开，想法永远比别人快一拍，生活处处是灵感。",c:"你冷静有主见，话不多却很有分量，越关键越靠得住。",f:"你向往自由，凡事凭直觉，说走就走，不喜欢被条条框框困住。"};
+const D2={w:"你还有一份很暖的底色。",e:"你还有一股藏不住的元气。",b:"你还有一点古灵精怪的创意。",c:"你还有一份冷静的酷感。",f:"你还有一颗不安分的自由心。"};
+const HS={w:"情绪稳定力：别人慌的时候，你就是那颗定心丸。",e:"天然破冰力：几分钟就能让陌生人变朋友。",b:"脑洞落地力：别人想想而已，你真的会去做。",c:"关键时刻的判断力：越乱，你越冷静。",f:"超强适应力：换到哪里，你都能玩出花样。"};
+const PAIRS=[];AK.forEach(p=>AK.forEach(s=>{if(p!==s)PAIRS.push(p+s)}));
+// 名字|副标题|头像|专属文案|三个标签|趣味彩蛋|专属名场面（按主副气质顺序一一对应）
+const RAW=[
+"张锦琦 Pond|Pond Ponlawit|🌊|把温柔，调成了最大音量。|暖心,爱笑,人缘王|你在群聊里的“收到！”永远比别人快三秒。|朋友一句“我有点难过”，你已经带着奶茶到楼下了。",
+"陈普明 Phuwin|Phuwin Tangsakyuen|🌸|温柔是底色，脑洞是滤镜。|细腻,创意,浪漫派|你挑的礼物，总让人觉得“你怎么这么懂我”。|随手写的小纸条，被对方偷偷收藏了一整年。",
+"蔡有福 Daou|Daou|🍋|话不多，但每一句都算数。|稳重,靠谱,外冷内暖|你的一个“嗯”，其实是“我在听，别担心”。|安静地递上一杯热水：“先喝一口。”",
+"南平 Namping|Namping|🌴|慢慢走，也是在路上。|治愈,松弛,随性|你的相册里，云比人多。|傍晚的海边，什么都不说，也很舒服。",
+"Prem|Prem|☀️|你笑一下，空调都可以关了。|开朗,贴心,小太阳|你的表情包库存，足以应付一切尴尬。|全场冷场，你一句玩笑，大家都松了一口气。",
+"关钟鹏 Off|Off Jumpol|🎬|快乐不用理由，整活就是天赋。|梗王,机灵,气氛组|群里的新梗，十有八九是你先发的。|即兴来一段，连导演都忍不住笑场。",
+"Boun|Boun|🎧|嘴上嬉皮笑脸，心里门儿清。|反差萌,聪明,会接梗|你的玩笑里，永远藏着一句认真话。|笑着说“没事”，转身已经把问题解决了。",
+"Jimmy|Jimmy|🚀|走！现在就去，别问为什么。|行动派,热血,社牛|你的“下次一起”，大概率变成“明天就去”。|半夜突然约：“夜市吃不吃？十分钟后楼下见！”",
+"王龙鹏 Save|Save|💡|你的脑洞里，住着一整座游乐园。|奇思妙想,体贴,浪漫派|你的备忘录里，躺着十个“改变世界”的计划。|凌晨灵光一闪，第一个想分享的人是好朋友。",
+"Gun|Gun|🎸|灵感一来，全场都跟着嗨。|创意王,感染力,点子多|你的点子，从来没有“太离谱”这一说。|一个临时点子，让整场活动瞬间出圈。",
+"Dew|Dew|🧩|脑洞和逻辑，你全都要。|聪明,有想法,冷静创意|你吐槽剧情漏洞，总是一针见血。|全员卡住时，你默默画出了解决方案。",
+"Tee|Tee|🪩|想法不设限，路线不预设。|自由灵魂,点子多,爱探索|你的灵感总在路上，在路上，还在路上。|一次临时改道，竟发现了宝藏小店。",
+"BK|BK|🌙|酷是你的保护色，暖是你的底色。|外冷内热,可靠,细心|你的“随便”，其实是“你决定，我配合”。|不动声色地把对方爱吃的菜转到了面前。",
+"PP|PP|🍉|冷静的外表，满格的社交。|沉稳,幽默,有魅力|你装酷最多撑三分钟，就会被笑点击败。|一本正经地讲了个冷笑话，全场笑倒。",
+"Auau|Auau|🍀|理性是剧本，创意是彩蛋。|清醒,聪明,有想法|你做计划表，也会顺手加点小彩蛋。|冷静分析完，丢出了最绝的那个点子。",
+"Boom|Boom|🔥|话少，路远，酷到底。|酷感,独立,有主见|你戴上耳机，就是自己的世界。|背起包独自出发：“我自己搞定。”",
+"肯 Keng|Keng|🥭|自由地走，温柔地看世界。|随性,温暖,治愈系|你旅行时，总会给朋友带回小礼物。|背包里永远多带一把伞，留给身边的人。",
+"Sea|Sea|🏖️|海风、音乐，和一群好朋友。|热爱生活,爱玩,开心果|你的朋友圈，总有一半是出去玩的照片。|说走就走，船已经开了，大家都在笑。",
+"Tle|Tle|🧋|自由是方向，创意是燃料。|个性,有想法,不羁|你喜欢的小众宝藏，永远比别人早发现一步。|偏离导航的那条小路，成了最难忘的风景。",
+"Firstone|Firstone|🌟|不被定义，也不需要解释。|独立,酷感,自在|被问“要去哪”，你的回答是“再说”。|一个人的旅行，也能走出电影感。"
+];
+const T=RAW.map((r,i)=>{const a=r.split("|");return {n:a[0],sub:a[1],e:a[2],s:a[3],tr:a[4].split(","),x:a[5],sc:a[6],pr:PAIRS[i],hu:i*18}});
+// 每个选项："文字|ab" → a 气质 +2，b 气质 +1
+const Q=[
+["🎬 周五晚上，新泰剧更新第一集，你会？",["泡杯泰奶，窗帘一拉沉浸式追|wf","边看边在群里实时尖叫|ec","先刷花絮和幕后，再决定怎么追|bw","暂停三次，先查演员资料|ce"]],
+["💞 你磕的 CP 官宣合拍新剧，你的反应是？",["尖叫三分钟，把全家拉进群|ew","默默截图收藏，嘴角疯狂上扬|bw","立刻整理时间线和糖点|ce","秒开抢票页面，先占位|fb"]],
+["🎤 粉丝见面会，你被抽中上台互动！",["紧张到手抖，但特别真诚|cw","即兴整一段活，全场笑翻|be","淡定接过话筒，条理清晰|ce","拉着偶像比耶合影|fe"]],
+["✈️ 机场偶遇心仪的男明星，你会？",["远远看着，默默祝福|wc","鼓起勇气打招呼求合影|ef","悄悄观察，计划下一次“偶遇”|bc","先去赶自己的航班，缘分到了自然见|fc"]],
+["🏖️ 泰国旅行，你最想体验？",["夜市扫街，芒果糯米饭管够|fe","清迈古城逛咖啡店，慢慢发呆|fb","泼水节被泼到全身湿透|eb","出海、徒步，探索小众海岛|fc"]],
+["😭 看泰剧遇到虐心情节，你会？",["哭到纸巾不够用|wb","边吐槽边继续追|ec","分析伏笔，预测下集反转|bc","直接快进，看大结局|cf"]],
+["📺 如果你上泰国综艺，你会是？",["暖心治愈的大哥|we","负责整活的气氛担当|eb","脑洞大开的点子王|bf","默默做任务，突然炸场的黑马|cf"]],
+["🔔 偶像突然开直播，你正在上班/上课……",["偷偷戴耳机，边听边干活|bc","光速请假，冲去看|fe","记下时间，回头看录播|cw","发消息给好友：“快去看！”|wf"]],
+["🏆 你支持的艺人颁奖礼上没拿奖，你会？",["发长评安慰，下次一定|wb","评论区继续打气应援|ew","冷静分析评选标准|cf","转身去追下一部新剧|fb"]],
+["💬 哪句泰式口头禅最像你？",["“Mai pen rai，没关系～”|wf","“Suu suu！加油！”|ec","“Sabai sabai，放轻松”|fw","“Chill 一下，然后出发”|fc"]],
+["🎭 假如你被选中演 BL 剧男主，你的人设是？",["温柔守护的学长|wc","高冷却偷偷心软|cw","阳光开朗的邻家弟弟|ew","古灵精怪的搞笑担当|be"]],
+["🤝 如果你是剧里男主的好兄弟，你会是？",["永远第一个接住他的暖心搭档|we","专出馊主意的损友|be","冷静帮他分析局势的军师|cb","拉着他说走就走的浪友|fe"]],
+["📱 你的小红书更像？",["氛围感日常和探店|wf","学习计划和效率分享|be","沙雕段子和表情包合集|ec","户外露营和徒步 vlog|fw"]],
+["🎬 剧组杀青那天，你会？",["抱着大家哭成一团|wb","带头拍合照、整花絮|eb","默默收拾，认真道别|cw","已经在筹划下一个作品|bf"]],
+["🧡 选一个你的应援色？",["海盐蓝 / 薄荷绿|wf","芒果橙 / 柠檬黄|ec","极夜黑 / 酒红|cb","草木绿 / 大地色|fc"]],
+["📺 泰国广告以“先笑后哭”闻名，你想拍哪种？",["催泪温情款|bw","沙雕整活款|eb","悬疑反转款|bc","冒险旅行款|fe"]],
+["🎤 KTV 轮到你，你会点？",["温柔情歌，全场安静|wc","嗨歌对唱，带动全场|fe","冷门宝藏歌，只有我懂|cb","即兴自创歌词|bf"]],
+["💬 偶像问你：“今天过得怎么样？”",["“很好呀，你呢？”先关心对方|wc","“超开心！听我讲！”|ew","“还行，在忙一个小计划”|bc","“刚从山里回来，满脑子风景”|fb"]],
+["🍜 泰国街头小吃，你选？",["椰子冰淇淋配泰奶，甜到心里|we","冬阴功配炒河粉，重口味才带劲|cf","芒果糯米饭，永远不会错|wf","夜市烤串配气氛|eb"]],
+["🌟 如果你明天出道，你的人设标签是？",["治愈暖心|wb","元气搞笑|ec","神秘酷感|cb","自由随性|fb"]]
+];
+
+function calc(ans){
+  const s={w:0,e:0,b:0,c:0,f:0},p={w:0,e:0,b:0,c:0,f:0};
+  ans.forEach((k,qi)=>{const c=Q[qi][1][k].split("|")[1];s[c[0]]+=2;p[c[0]]++;s[c[1]]+=1});
+  const rk=AK.slice().sort((a,b)=>s[b]-s[a]||p[b]-p[a]||AK.indexOf(a)-AK.indexOf(b));
+  return {idx:PAIRS.indexOf(rk[0]+rk[1]),rk:rk,s:s,pct:Math.min(98,62+Math.round(s[rk[0]]*1.3))};
+}
+
+let cur=0,ans=[],ord=[],lock=false,last=null;
+const $=x=>document.querySelector(x);
+function show(id){document.querySelectorAll('.screen').forEach(e=>e.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0)}
+function goHome(){show('#home')}
+function start(){cur=0;ans=[];ord=[];lock=false;draw();show('#quiz')}
+function draw(){
+  const q=Q[cur];
+  if(!ord[cur])ord[cur]=[0,1,2,3].sort(()=>Math.random()-.5);
+  $('#qn').textContent='第 '+(cur+1)+' 题';
+  $('#qp').textContent=(cur+1)+' / '+Q.length;
+  $('#bar').style.width=((cur+1)/Q.length*100)+'%';
+  $('#qt').textContent=q[0];
+  $('#opts').innerHTML=ord[cur].map(k=>'<button class="opt'+(ans[cur]===k?' sel':'')+'" onclick="pick('+k+')">'+q[1][k].split("|")[0]+'</button>').join('');
+  $('#backBtn').style.visibility=cur?'visible':'hidden';
+  const b=$('#qbox');b.classList.remove('in');void b.offsetWidth;b.classList.add('in');
+}
+function pick(k){
+  if(lock)return;lock=true;ans[cur]=k;
+  document.querySelectorAll('.opt').forEach((e,i)=>e.classList.toggle('sel',ord[cur][i]===k));
+  setTimeout(()=>{lock=false;if(cur<Q.length-1){cur++;draw()}else finish()},300);
+}
+function back(){if(cur>0&&!lock){cur--;draw()}}
+function finish(){
+  show('#loading');
+  const M=['📡 正在连线曼谷……','🧋 给你的人设加珍珠中……','💫 偷偷翻看你的气质档案……','🎬 导演喊：Action！'];
+  let n=0;$('#lmsg').textContent=M[0];$('#lbar').style.width='10%';
+  const iv=setInterval(()=>{n++;if(n<M.length){$('#lmsg').textContent=M[n];$('#lbar').style.width=((n+1)/M.length*100)+'%'}else{clearInterval(iv);reveal()}},650);
+}
+function reveal(){
+  const r=calc(ans),p=r.rk[0],q=r.rk[1],t=T[r.idx],s=r.s;
+  last={t:t,pct:r.pct};
+  const col1='hsl('+t.hu+',78%,52%)',col2='hsl('+((t.hu+45)%360)+',75%,45%)';
+  $('#rbox').innerHTML='<div class="rc" style="--a:'+col1+';--b:'+col2+'">'
+   +'<div class="rtop"><span class="badge">🎉 你的泰国男星同款人设已解锁</span>'
+   +'<div class="emo" onclick="boom()">'+t.e+'</div><div class="rname">'+t.n+'</div><div class="rsub">'+t.sub+' · 气质联想</div>'
+   +'<div class="slogan">“'+t.s+'”</div><span class="match">气质匹配度 '+r.pct+'%</span>'
+   +'<div class="hint">👆 戳戳头像有惊喜 · 全部 20 种结果，你抽中其中一款</div></div>'
+   +'<div class="rbody"><div class="chips">'+t.tr.map(x=>'<span class="chip">#'+x+'</span>').join('')+'</div>'
+   +'<div class="sec"><b>🌟 性格特点</b><p>'+DP[p]+D2[q]+'</p></div>'
+   +'<div class="sec"><b>📊 魅力数值</b>'+AK.map(k=>'<div class="st"><span>'+AE[k]+' '+AX[k]+'</span><i><u style="width:'+Math.min(98,Math.round(25+s[k]*3))+'%"></u></i></div>').join('')+'</div>'
+   +'<div class="sec"><b>💞 匹配理由</b><p>你的答案里「'+AX[p]+'」最突出，其次是「'+AX[q]+'」，和 '+t.n+' 给人的气质联想很合拍。</p></div>'
+   +'<div class="sec"><b>🔑 隐藏优势</b><p>'+HS[p]+'</p></div>'
+   +'<div class="scene">🎬 <b>你的专属名场面：</b>'+t.sc+'</div>'
+   +'<div class="egg">🥚 <b style="display:inline">趣味彩蛋：</b>'+t.x+'<br>🌴 你的气质配方：'+AX[p]+' × '+AX[q]+'</div>'
+   +'<p class="foot">仅供娱乐，非心理诊断 · 形象联想仅为趣味演绎</p></div></div>';
+  document.querySelectorAll('#rbox .rbody>*').forEach((e,i)=>e.style.animationDelay=(0.3+i*0.12)+'s');
+  show('#result');boom();
+}
+function boom(){
+  const E=['🎉','✨','💖','🥭','🌟','🧡','🧋'];
+  for(let i=0;i<30;i++){const s=document.createElement('span');s.className='cf';s.textContent=E[i%E.length];
+    s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2.5+Math.random()*2)+'s';s.style.animationDelay=(Math.random()*.6)+'s';
+    document.body.appendChild(s);setTimeout(()=>s.remove(),5600)}
+}
+function copyShare(){
+  const t=last.t,b=$('#cpBtn');
+  const tx='我测出来是【'+t.n+'】同款气质！“'+t.s+'” 气质匹配度 '+last.pct+'%～快来测测你的性格最像哪位泰国男明星 #泰国男明星 #性格测试';
+  const done=()=>{b.textContent='✅ 已复制，去小红书粘贴吧';setTimeout(()=>{b.textContent='📋 复制分享文案'},2200)};
+  const fb=()=>{const a=document.createElement('textarea');a.value=tx;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(tx).then(done,fb)}else fb();
+}
+</script>
+</body>
+</html>
